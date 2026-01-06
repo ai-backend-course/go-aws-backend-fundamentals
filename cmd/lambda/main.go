@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 
 	"tiny-aws-go-demo/internal/aws"
 	"tiny-aws-go-demo/internal/handler"
@@ -14,7 +15,10 @@ import (
 )
 
 func main() {
-	cfg, _ := config.LoadDefaultConfig(context.Background())
+	cfg, err := config.LoadDefaultConfig(context.Background())
+	if err != nil {
+		panic(fmt.Sprintf("unable to load SDK config: %v", err))
+	}
 
 	dbClient := aws.DynamoDBClient{
 		Client: dynamodb.NewFromConfig(cfg),
